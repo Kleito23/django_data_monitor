@@ -1,7 +1,9 @@
 from django.shortcuts import render
 import requests
 from django.conf import settings
+from django.contrib.auth.decorators import login_required
 
+@login_required
 def home(request):
 
     response = requests.get(settings.API_URL)  # URL de la API
@@ -9,9 +11,10 @@ def home(request):
 
     # Número total de respuestas
     total_responses = len(posts)
+
     data = {
         'title': "Landing Page' Dashboard",
-        'total_responses': total_responses
+        'total_responses': total_responses,
     }
 
     return render(request, 'dashboard/index.html', data)
